@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramyak Singla - Backend Developer Resume</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --white: #ffffff;
+            --section-padding: 20px;
+        }
+
+        /* Basic Reset & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Layout Container */
+        .resume-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            /* Sidebar width fixed, rest flexible */
+            grid-template-rows: auto 1fr;
+            grid-template-areas:
+                "sidebar header"
+                "sidebar content";
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styles */
+        aside {
+            grid-area: sidebar;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .contact-info {
+            text-align: left;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #bdc3c7;
+            text-transform: uppercase;
+            font-size: 0.75em;
+            letter-spacing: 1px;
+        }
+
+        .contact-item a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
+        .sidebar-section {
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .sidebar-title {
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .tag-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-list li {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        /* Main Content Styles */
+        main {
+            grid-area: content;
+            padding: 40px;
+        }
+
+        header {
+            grid-area: header;
+            background-color: var(--white);
+            padding: 40px 40px 10px 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .summary-section {
+            margin-top: 20px;
+            font-style: italic;
+            color: #555;
+        }
+
+        .main-section {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--accent-color);
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+
+        /* Experience & Projects Items */
+        .entry {
+            margin-bottom: 20px;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .entry-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .entry-subtitle {
+            font-size: 1em;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .entry-date {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .entry-details li {
+            margin-bottom: 5px;
+            margin-left: 20px;
+            color: #444;
+        }
+
+        .tech-stack {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f9f9f9;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "sidebar"
+                    "header"
+                    "content";
+                margin: 0;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            aside {
+                padding: 20px;
+            }
+
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            header {
+                padding: 20px;
+                text-align: center;
+            }
+
+            main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="resume-container">
+        <!-- SIDEBAR -->
+        <aside>
+            <img src="./pics/WhatsApp Image 2026-01-22 at 21.09.03 (1).jpeg" alt="Ramyak Singla" class="profile-photo">
+            <!-- Assuming user will put image here or update path -->
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Phone</strong>
+                    +91 98142-20702
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:singlaramyak@gmail.com">singlaramyak@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Address</strong>
+                    Bathinda, Punjab
+                </div>
+                <div class="contact-item">
+                    <strong>LinkedIn</strong>
+                    <a href="https://linkedin.com/in/ramyak-singla-a43ba7335"
+                        target="_blank">linkedin.com/in/ramyak-singla</a>
+                </div>
+                <div class="contact-item">
+                    <strong>GitHub</strong>
+                    <a href="https://github.com/Ra-techie-beep" target="_blank">github.com/Ra-techie-beep</a>
+                </div>
+                <div class="contact-item">
+                    <strong>LeetCode</strong>
+                    <a href="https://leetcode.com/u/1XcbmBlcck/" target="_blank">leetcode.com/1XcbmBlcck</a>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Technical Skills</h3>
+                <ul class="tag-list">
+                    <li>JavaScript (ES6+)</li>
+                    <li>Node.js</li>
+                    <li>Express.js</li>
+                    <li>MongoDB</li>
+                    <li>React.js</li>
+                    <li>HTML5 & CSS3</li>
+                    <li>SQL</li>
+                    <li>C/C++</li>
+                    <li>DSA</li>
+                    <li>Git/GitHub</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Soft Skills</h3>
+                <ul class="tag-list">
+                    <li>Problem Solving</li>
+                    <li>Team Leadership</li>
+                    <li>Analytical Thinking</li>
+                    <li>Communication</li>
+                    <li>Event Management</li>
+                    <li>Time Management</li>
+                    <li>Adaptability</li>
+                    <li>Critical Thinking</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Languages</h3>
+                <ul class="tag-list">
+                    <li>English (Professional)</li>
+                    <li>Hindi (Fluent)</li>
+                    <li>Punjabi (Native)</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Hobbies</h3>
+                <ul class="tag-list">
+                    <li>Coding</li>
+                    <li>Badminton</li>
+                    <li>Volleyball</li>
+                    <li>Music (Singing, Dancing)</li>
+                    <li>Sketching</li>
+                    <li>Debating</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- HEADER AREA (Name & Title) -->
+        <header>
+            <h1>Ramyak Singla</h1>
+            <div class="subtitle">Full Stack Developer | Data Analyst</div>
+            <div class="summary-section">
+                <p>
+                    Passionate and detail-oriented developer with a strong foundation in backend architecture and data
+                    analysis.
+                    Dedicated to building scalable, efficient web applications and transforming complex data into
+                    tactical business insights.
+                </p>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main>
+            <!-- INDUSTRY & WORK OVERVIEW -->
+            <section class="main-section">
+                <h2>Industry & Work Overview</h2>
+                <p>
+                    <strong>Backend Engineering & System Architecture:</strong>
+                    In the modern tech ecosystem, the backend serves as the backbone of digital innovation. My work
+                    focuses on designing robust server-side logic, managing efficient database schemas, and creating
+                    secure RESTful APIs that power seamless user experiences. I specialize in the <strong>MERN stack
+                        (MongoDB, Express, React, Node.js)</strong> to build high-performance applications that are
+                    scalable and maintainable. My approach combines clean code practices with optimized algorithms to
+                    solve real-world industry challenges.
+                </p>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section class="main-section">
+                <h2>Professional Experience</h2>
+
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">Backend Developer Intern</div>
+                        <div class="entry-date">Present</div>
+                    </div>
+                    <div class="entry-subtitle">Mendygo</div>
+                    <ul class="entry-details">
+                        <li><strong>Industrial Water Dashboard:</strong> I took ownership of designing a real-time
+                            monitoring dashboard for ETP, STP, and ZLD systems. My focus was on making complex
+                            compliance data (ISO 14001, CPCB) easy to understand for plant operators.</li>
+                        <li><strong>Advanced Settings Module:</strong> I engineered a flexible settings module that
+                            empowered admins to manage user roles and system thresholds directly. I wanted to move away
+                            from hardcoded values to give users full control.</li>
+                        <li><strong>Serverless Deployment Challenges:</strong> Managed the migration to Vercel's
+                            serverless architecture. I personally troubleshot and resolved frustrating "cold start"
+                            issues and function timeouts to ensure the app felt snappy and reliable 99.9% of the time.
+                        </li>
+                        <li><strong>Solving Authentication Criticals:</strong> When users faced sporadic "401
+                            Unauthorized" errors, I dug deep into the JWT logic and MongoDB connection pools to fix the
+                            root cause, securing the RTM dashboard without compromising speed.</li>
+                        <li><strong>Visualizing Impact:</strong> I integrated live data feeds into the Energy Efficiency
+                            and OEE dashboards. Seeing raw data turn into dynamic trend charts that help managers make
+                            decisions was a highlight of this role.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section class="main-section">
+                <h2>Key Projects</h2>
+
+                <div class="entry">
+                    <div class="entry-title">Apoorva Web Application</div>
+                    <div class="tech-stack">Tech: React, Node.js, Express, Vite</div>
+                    <ul class="entry-details">
+                        <li>Built a complete full-stack web application from the ground up, handling everything from the
+                            responsive React UI to the Node.js backend logic.</li>
+                        <li>Faced the challenge of running multiple servers simultaneously; optimized the dev
+                            environment to make client-server communication seamless.</li>
+                        <li>Designed a smooth user experience with complex frontend routing, ensuring the app feels like
+                            a single cohesive unit.</li>
+                    </ul>
+                </div>
+
+                <div class="entry">
+                    <div class="entry-title">Atriom Platform</div>
+                    <div class="tech-stack">Tech: React, Node.js, MongoDB</div>
+                    <ul class="entry-details">
+                        <li>Played a key role in building a sports engagement platform, focusing on creating responsive
+                            UI components that users love to interact with.</li>
+                        <li>Managed the backend services for user data and stepped up to lead team logistics, ensuring
+                            our development sprints stayed on track.</li>
+                    </ul>
+                </div>
+
+                <div class="entry">
+                    <div class="entry-title">Multilingual Hub (Tech-Tatva Event)</div>
+                    <div class="tech-stack">Tech: Full Stack, OCR APIs, Translation APIs</div>
+                    <ul class="entry-details">
+                        <li>Created a web tool to break down language barriers by translating documents (DOCX, PDF, CSV)
+                            instantly.</li>
+                        <li>Integrated OCR technology to extract text from images, making real-time translation
+                            accessible for diverse formats.</li>
+                    </ul>
+                </div>
+
+                <div class="entry">
+                    <div class="entry-title">Credit Card Fraud Detection</div>
+                    <div class="tech-stack">Tech: Python, Machine Learning (Isolation Forest)</div>
+                    <ul class="entry-details">
+                        <li>Developed a security focused ML model to spot fraudulent transactions. I used anomaly
+                            detection algorithms like Isolation Forest to identify outliers with high accuracy.</li>
+                        <li>Processed and analyzed large datasets using Pandas to uncover hidden patterns that indicate
+                            fraud.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- EDUCATION -->
+            <section class="main-section">
+                <h2>Education</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Degree / Course</th>
+                            <th>Institute</th>
+                            <th>Year</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>B.E. (CSE - Data Science)</strong></td>
+                            <td>Chandigarh University</td>
+                            <td>2024 - 2028</td>
+                            <td>CGPA: 8.2</td>
+                        </tr>
+                        <tr>
+                            <td>Standard XII (Non-Medical)</td>
+                            <td>Saint Fateh Singh High School</td>
+                            <td>2024</td>
+                            <td>84%</td>
+                        </tr>
+                        <tr>
+                            <td>Standard X</td>
+                            <td>St. Xavier's High School</td>
+                            <td>2021</td>
+                            <td>92%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- CERTIFICATIONS -->
+            <section class="main-section">
+                <h2>Certifications</h2>
+                <ul class="entry-details">
+                    <li><strong>Full Stack Web Development</strong> – Coursera</li>
+                    <li><strong>Data Science Methodology</strong> – Coursera</li>
+                    <li><strong>Node.js Essential Training</strong> – LinkedIn Learning</li>
+                    <li><strong>React.js: Improving Performance</strong> – LinkedIn Learning</li>
+                </ul>
+            </section>
+
+            <!-- ACHIEVEMENTS -->
+            <section class="main-section">
+                <h2>Achievements</h2>
+                <ul class="entry-details">
+                    <li><strong>Leadership in Technical Events:</strong> Served as Team Lead for Cu-Tech and DACA,
+                        managing a team of 15+ volunteers and coordinating logistics for events with over 500 attendees,
+                        ensuring seamless execution.</li>
+                    <li><strong>Academic Excellence in Project Development:</strong> Recognized for developing the
+                        "Credit Card Fraud Detection" system using Machine Learning, which was selected for showcase at
+                        the university's annual technical exhibition for its high accuracy and innovation.</li>
+                    <li><strong>Open Source & Community Contribution:</strong> Actively maintain a portfolio of projects
+                        on GitHub (github.com/Ra-techie-beep), including the Mendygo codebase, contributing to the
+                        developer community by sharing reusable React components and backend utilities.</li>
+                    <li><strong>Critical Problem Solving:</strong> Successfully diagnosed and resolved a
+                        production-critical "401 Unauthorized" authentication issue and serverless "cold start" timeouts
+                        for Mendygo, directly improving application reliability for users.</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
